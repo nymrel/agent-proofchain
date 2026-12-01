@@ -2,8 +2,8 @@
   "schemaVersion": "1.0.0",
   "id": "agent-proofchain",
   "name": "Agent ProofChain",
-  "canonicalUrl": "https://github.com/JalenBuildsHub/agent-proofchain",
-  "repository": "JalenBuildsHub/agent-proofchain",
+  "canonicalUrl": "https://github.com/nymrel/agent-proofchain",
+  "repository": "nymrel/agent-proofchain",
   "lifecycleStatus": "prototype",
   "audiences": [
     "Teams that need portable evidence for AI-agent authorization decisions",
@@ -23,14 +23,14 @@
       "availability": "active",
       "cta": {
         "label": "Review Agent ProofChain",
-        "url": "https://github.com/JalenBuildsHub/agent-proofchain",
+        "url": "https://github.com/nymrel/agent-proofchain",
         "intent": "try"
       }
     }
   ],
   "primaryCta": {
     "label": "Run the evaluation",
-    "url": "https://github.com/JalenBuildsHub/agent-proofchain",
+    "url": "https://github.com/nymrel/agent-proofchain",
     "intent": "try"
   },
   "claims": [
@@ -42,7 +42,7 @@
       "evidence": [
         {
           "type": "repository",
-          "ref": "JalenBuildsHub/agent-proofchain:README.md"
+          "ref": "nymrel/agent-proofchain:README.md"
         }
       ]
     },
@@ -54,11 +54,11 @@
       "evidence": [
         {
           "type": "repository",
-          "ref": "JalenBuildsHub/agent-proofchain:README.md#core-guarantees"
+          "ref": "nymrel/agent-proofchain:README.md#core-guarantees"
         },
         {
           "type": "test",
-          "ref": "JalenBuildsHub/agent-proofchain:pytest"
+          "ref": "nymrel/agent-proofchain:pytest"
         }
       ]
     },
@@ -70,7 +70,7 @@
       "evidence": [
         {
           "type": "repository",
-          "ref": "JalenBuildsHub/agent-proofchain:README.md#v02-evaluation-foundation"
+          "ref": "nymrel/agent-proofchain:README.md#v02-evaluation-foundation"
         }
       ]
     }
