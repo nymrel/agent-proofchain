@@ -154,6 +154,29 @@ proofchain evaluate \
 
 See `examples/gateway_adapter.py` for a minimal authenticated-host integration pattern.
 
+## Closed-loop middleware, drift pinning & insurer slip verification (`v1.2.0` bridge)
+
+Agent ProofChain also ships pure standard-library, `--offline`-default primitives (`proofchain.closed_loop`, `proofchain.middleware`, `proofchain.underwriting`) for pre-side-effect enforcement and clean-room offline verification without a database or external server:
+
+- **Camp-3 Middleware Wrappers (`wrap_stagehand_action`, `wrap_mastra_step`):** Guard cached browser UI actions and workflow DAG steps in `<25 ms` before side effects execute, backed by monotonic `TaskPassport` delegation and `TOCTOU` state-digest pinning (`InMemoryProofchainPEP`).
+- **Silent Semantic Drift Prevention (`PolicyBoundActivationDigest`):** Binds execution digests to `regulatory_policy_version_sha256` (such as Jan 7, 2027 `UCP PR #1052`, Jan 18, 2027 `Fannie Mae InfoSec Sec. 4`, or 2027 `IRS IRC §7216`) so statutory shifts or IEEE-754 `NaN`/`Inf` telemetry deterministically trigger `MELTED_OOD` even when DOM selectors or JSON keys stay unchanged.
+- **Offline-Replayable WORM `DENY` Receipts (`verify_portable_bundle`):** Every `MELTED_OOD_BLOCKED`, `DOMAIN_GUARD_BLOCKED` (including Circular 230 and Fannie Mae Sec. 4 anti-agent-self-attestation parity), and `TOCTOU_STATE_DRIFT` denial appends a hash-chained WORM receipt whose clean-room replay detects re-hashed `DENY -> ALLOW` tampering (`RECEIPT_DECISION_REPLAY_MISMATCH`) and reports verified `ood_melt_rate`.
+- **Insurer Underwriting Slip, Detached `SD-JWT` Mandate & Zero-PII Exhaust Verification:** Verifies `Mastercard Verifiable Intent v0.1` / `Google AP2` `kb+sd-jwt` detached mandate envelopes, recomputes exact Lentz Beta-Binomial `UCB99` reserves (`n = 260, k = 0 -> UCB99 <= 1.78%`, `$17.49` reserve per `$1,000` exposure) for `Redberry SAILL` / `Armilla AI` / `Munich Re aiSure` schedules, and enforces the strict `nymrel.structural_exhaust_packet.v1` (`additionalProperties: False`) Zero-PII allowlist.
+
+```bash
+# Run offline Stagehand/Mastra middleware & WORM DENY replay self-test (zero DB, zero network)
+proofchain --offline middleware-selftest
+
+# Verify a portable WORM proofchain bundle offline
+proofchain --offline verify-bundle --bundle path/to/portable_bundle.json
+
+# Verify a scheduled-agent insurer underwriting slip & detached SD-JWT envelope offline
+proofchain --offline verify-slip --slip path/to/underwriting_slip.json
+
+# Validate a Zero-PII nymrel.structural_exhaust_packet.v1 telemetry packet offline
+proofchain --offline verify-packet --packet path/to/exhaust_packet.json
+```
+
 ## Portable evaluation
 
 The v0.2 pilot includes:

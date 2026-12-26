@@ -12,6 +12,22 @@ from .adapters import (
     RuntimeAdapter,
 )
 from .admission import AdmissionDecision, AdmissionRequest, evaluate
+from .closed_loop import (
+    PROOFCHAIN_BRIDGE_VERSION,
+    ClosedLoopWireViolation,
+    PolicyBoundActivationDigest,
+    canonical_ascii_json,
+    is_agent_self_attestation,
+    redact_secrets,
+    scan_for_leaked_secrets,
+    scan_payload_for_pii_and_secrets,
+    sha256_hex,
+    validate_cpa_irc_7216_guard,
+    validate_mortgage_gse_sec4_guard,
+    validate_structural_exhaust_packet,
+    validate_ucp_pr1052_guard,
+    verify_structural_exhaust_packet,
+)
 from .conformance import (
     canonical_payload_json,
     compute_receipt_hash,
@@ -21,30 +37,76 @@ from .conformance import (
 )
 from .distribution import DistributionExecutionReceipt, DistributionStatus
 from .ledger import ReceiptLedger
+from .middleware import (
+    InMemoryProofchainPEP,
+    is_scope_prefix_subset,
+    is_target_within_scope,
+    run_middleware_self_test,
+    validate_passport_chain,
+    verify_portable_bundle,
+    wrap_mastra_step,
+    wrap_stagehand_action,
+)
 from .policy import AdmissionPolicy
+from .underwriting import (
+    beta_quantile,
+    build_detached_sd_jwt_envelope,
+    quote_beta_binomial_reserve,
+    regularized_incomplete_beta,
+    verify_detached_sd_jwt_envelope,
+    verify_scheduled_agent_underwriting_slip,
+)
 
 __all__ = [
+    "PROOFCHAIN_BRIDGE_VERSION",
     "AdapterContractError",
     "AdmissionDecision",
     "AdmissionPolicy",
     "AdmissionRequest",
     "AnthropicAdapter",
     "AuthenticatedRuntimeContext",
+    "ClosedLoopWireViolation",
     "DistributionExecutionReceipt",
     "DistributionStatus",
     "GoogleAdapter",
+    "InMemoryProofchainPEP",
     "LocalRuntimeAdapter",
     "MappingRuntimeAdapter",
     "NormalizedRuntimeRequest",
     "OpenAIAdapter",
+    "PolicyBoundActivationDigest",
     "ReceiptLedger",
     "RuntimeAdapter",
+    "beta_quantile",
+    "build_detached_sd_jwt_envelope",
+    "canonical_ascii_json",
     "canonical_payload_json",
     "compute_receipt_hash",
     "evaluate",
+    "is_agent_self_attestation",
+    "is_scope_prefix_subset",
+    "is_target_within_scope",
     "load_vector",
+    "quote_beta_binomial_reserve",
+    "redact_secrets",
+    "regularized_incomplete_beta",
+    "run_middleware_self_test",
+    "scan_for_leaked_secrets",
+    "scan_payload_for_pii_and_secrets",
+    "sha256_hex",
+    "validate_cpa_irc_7216_guard",
+    "validate_mortgage_gse_sec4_guard",
+    "validate_passport_chain",
     "validate_receipt_v2",
+    "validate_structural_exhaust_packet",
+    "validate_ucp_pr1052_guard",
+    "verify_detached_sd_jwt_envelope",
+    "verify_portable_bundle",
     "verify_receipt_chain_vector",
+    "verify_scheduled_agent_underwriting_slip",
+    "verify_structural_exhaust_packet",
+    "wrap_mastra_step",
+    "wrap_stagehand_action",
 ]
 
 __version__ = "0.1.0"
